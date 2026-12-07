@@ -1,0 +1,26 @@
+## netlify dev --offline (Deno edge runtime), BASIC_AUTH_PASSWORD and BASIC_AUTH_USER set in .env
+$ curl -i http://localhost:8899/   # no credentials
+HTTP/1.1 401 Unauthorized
+x-robots-tag: noindex, nofollow, noarchive
+cache-control: no-store
+www-authenticate: Basic realm="Private", charset="UTF-8"
+$ curl -i -u client:wrong http://localhost:8899/
+HTTP/1.1 401 Unauthorized
+x-robots-tag: noindex, nofollow, noarchive
+$ curl -i -H 'Authorization: Basic !!!' http://localhost:8899/   # broken base64
+HTTP/1.1 401 Unauthorized
+$ curl -i http://localhost:8899/robots.txt   # robots.txt is behind the password too
+HTTP/1.1 401 Unauthorized
+$ curl -i -u 'client:correct horse' http://localhost:8899/
+HTTP/1.1 200 OK
+x-robots-tag: noindex, nofollow, noarchive
+cache-control: no-store
+x-frame-options: DENY
+referrer-policy: no-referrer
+<body><h1>Private report</h1><p>If you can read this, the password worked.</p></body>
+
+## same, with no BASIC_AUTH_PASSWORD anywhere (fail closed)
+$ curl -i -u 'client:correct horse' http://localhost:8899/
+HTTP/1.1 401 Unauthorized
+$ curl -i -u 'client:' http://localhost:8899/   # empty password
+HTTP/1.1 401 Unauthorized

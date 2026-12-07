@@ -1,0 +1,19 @@
+# The password is a Netlify environment variable (Site configuration > Environment variables), never in the repo:
+#   BASIC_AUTH_PASSWORD  required; without it every request gets 401
+#   BASIC_AUTH_USER      optional; empty = any user name
+[build]
+  publish = "site"
+
+[[edge_functions]]
+  path = "/*"
+  function = "auth"
+
+# For the pages behind the password. The 401 itself sets noindex and no-store in auth.ts.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
