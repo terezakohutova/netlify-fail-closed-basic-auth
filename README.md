@@ -1,3 +1,5 @@
+<img src=".github/brand/header.png" alt="Acc. No. 013 · Fail-Closed Basic Auth: Password-protect a Netlify site with an Edge Function that fails closed: no password set, nobody gets in." width="100%">
+
 # Netlify: a whole static site behind a password, failing closed
 
 You want to send a client a dashboard or a report as a web page, but not to the whole internet. Netlify's built-in password protection is not on every plan, so the usual answer is a small Edge Function with HTTP Basic auth. Most snippets for it have the same three gaps:
@@ -40,3 +42,7 @@ npm test          # Node 22.18+ runs the TypeScript directly, no install
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+<sub>Acc. No. 013 in <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
